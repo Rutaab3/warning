@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secret Comet Thing... Don't Click 👀</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #000000;
+            margin: 0;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Blur overlay (always there) */
+        .overleaf {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.2); 
+            backdrop-filter: blur(80px);
+            -webkit-backdrop-filter: blur(80px);
+            z-index: 10;
+        }
+
+        /* Bubbles */
+        .bubble {
+            position: absolute;
+            width: 35vh;
+            height: 35vh;
+            border-radius: 50%;
+            z-index: 1;
+            opacity: 0.8;
+            animation: float 10s ease-in-out infinite alternate;
+        }
+
+        .bubble:nth-of-type(2) { background-color: red; top: 10%; left: 10%; animation-duration: 9s; }
+        .bubble:nth-of-type(3) { background-color: blue; bottom: 10%; left: 10%; animation-delay: -2s; animation-duration: 12s; }
+        .bubble:nth-of-type(4) { background-color: violet; top: 10%; right: 10%; animation-delay: -4s; animation-duration: 11s; }
+        .bubble:nth-of-type(5) { background-color: maroon; bottom: 10%; right: 10%; animation-delay: -1s; animation-duration: 13s; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); border-radius: 0%; }
+            33% { transform: translate(30px, -50px) scale(1.1); border-radius: 20%; }
+            66% { transform: translate(-20px, 20px) scale(0.9); border-radius: 40%; }
+            100% { transform: translate(10px, -10px) scale(1); border-radius: 50%; }
+        }
+
+        /* Quote text (hidden until bait is clicked) */
+        .box {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            text-transform: uppercase;
+            color: aliceblue;
+            z-index: 20;
+            width: 100%;
+            pointer-events: none;
+            opacity: 0; /* Start hidden */
+            transition: opacity 1s ease;
+        }
+
+        .qoute1 { font-size: 3.5rem; margin-bottom: 0.5rem; }
+        .qoute2 { font-size: 1.5rem; letter-spacing: 2px; opacity: 0.8; }
+
+        /* Full-screen bait overlay - looks like a big button */
+        #bait {
+            position: fixed;
+            inset: 0;
+            z-index: 30; /* On top of everything */
+            background: rgba(0, 0, 0, 0.4); /* Slight tint so it's visible but not blocking view completely */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.5s;
+        }
+
+        #bait:hover {
+            background: rgba(255, 0, 0, 0.3); /* Reddish hover for troll effect */
+        }
+
+        #bait .button-text {
+            font-size: 4rem;
+            color: white;
+            text-align: center;
+            text-shadow: 0 0 20px red;
+            pointer-events: none; /* Text doesn't block click */
+        }
+
+        /* After click, hide bait and show quote */
+        #bait.hidden {
+            display: none;
+        }
+
+        .box.visible {
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="overleaf"></div>
+    
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+
+    <!-- Quote - starts hidden -->
+    <div class="box" id="quoteBox">
+        <p class="qoute1"><strong>پھٹی نہ</strong></p>
+        <p class="qoute2">click krte howe phati na</p>
+    </div>
+
+    <!-- The prank bait: full screen "button" -->
+    <div id="bait">
+        <div class="button-text">CLICK ANYWHERE TO VIEW THE SECRET 😈<br><small>(or don't... up to you 👀)</small></div>
+    </div>
+
+    <!-- Audio - no autoplay, we trigger on click -->
+    <audio id="bgMusic" src="comet.mp3" loop preload="auto"></audio>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const bait = document.getElementById('bait');
+            const quoteBox = document.getElementById('quoteBox');
+            const audio = document.getElementById('bgMusic');
+
+            audio.volume = 1.0; // Max volume in the tab
+
+            bait.addEventListener('click', function() {
+                // Hide the bait overlay
+                bait.classList.add('hidden');
+
+                // Show the quote text
+                quoteBox.classList.add('visible');
+
+                // BLAST the music!
+                audio.play().then(() => {
+                    console.log("Comet music playing 😈");
+                }).catch(e => {
+                    console.log("Play failed (shouldn't happen after click):", e);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
